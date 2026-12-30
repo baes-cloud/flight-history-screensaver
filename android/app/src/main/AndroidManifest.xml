@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- Cleartext because server.py speaks plain HTTP on the home network. -->
+    <application
+        android:label="Flight history"
+        android:icon="@drawable/icon"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="false">
+        <!-- Google TV doesn't list third-party screensavers, so it's picked with adb. See the README. -->
+        <service
+            android:name=".FlightDream"
+            android:exported="true"
+            android:label="Flight history"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

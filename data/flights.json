@@ -1,0 +1,1282 @@
+{
+ "flights": [
+  {
+   "date": "2019-02-03",
+   "o": "CPH",
+   "d": "LHR",
+   "fn": "PX174",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 107,
+   "km": 979
+  },
+  {
+   "date": "2019-02-06",
+   "o": "LHR",
+   "d": "CPH",
+   "fn": "PX424",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 107,
+   "km": 979
+  },
+  {
+   "date": "2019-06-04",
+   "o": "CPH",
+   "d": "OSL",
+   "fn": "NW94",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 73,
+   "km": 517
+  },
+  {
+   "date": "2019-06-06",
+   "o": "OSL",
+   "d": "CPH",
+   "fn": "NW860",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 73,
+   "km": 517
+  },
+  {
+   "date": "2019-09-17",
+   "o": "CPH",
+   "d": "DOH",
+   "fn": "NW394",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 374,
+   "km": 4610
+  },
+  {
+   "date": "2019-09-17",
+   "o": "DOH",
+   "d": "SIN",
+   "fn": "NW616",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 491,
+   "km": 6206
+  },
+  {
+   "date": "2019-09-29",
+   "o": "SIN",
+   "d": "DOH",
+   "fn": "NW79",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 491,
+   "km": 6206
+  },
+  {
+   "date": "2019-09-29",
+   "o": "DOH",
+   "d": "CPH",
+   "fn": "NW951",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 374,
+   "km": 4610
+  },
+  {
+   "date": "2020-01-06",
+   "o": "CPH",
+   "d": "BCN",
+   "fn": "KZ58",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 165,
+   "km": 1769
+  },
+  {
+   "date": "2020-01-11",
+   "o": "BCN",
+   "d": "CPH",
+   "fn": "KZ108",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 165,
+   "km": 1769
+  },
+  {
+   "date": "2020-04-10",
+   "o": "CPH",
+   "d": "JFK",
+   "fn": "LU91",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 490,
+   "km": 6189
+  },
+  {
+   "date": "2020-04-18",
+   "o": "JFK",
+   "d": "CPH",
+   "fn": "LU266",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 490,
+   "km": 6189
+  },
+  {
+   "date": "2020-06-03",
+   "o": "CPH",
+   "d": "ARN",
+   "fn": "OX454",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 75,
+   "km": 547
+  },
+  {
+   "date": "2020-06-05",
+   "o": "ARN",
+   "d": "CPH",
+   "fn": "OX80",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 75,
+   "km": 547
+  },
+  {
+   "date": "2020-09-20",
+   "o": "CPH",
+   "d": "FRA",
+   "fn": "NW248",
+   "cabin": "First",
+   "intl": true,
+   "dur": 85,
+   "km": 679
+  },
+  {
+   "date": "2020-09-20",
+   "o": "FRA",
+   "d": "HND",
+   "fn": "NW665",
+   "cabin": "First",
+   "intl": true,
+   "dur": 723,
+   "km": 9361
+  },
+  {
+   "date": "2020-10-04",
+   "o": "HND",
+   "d": "FRA",
+   "fn": "NW662",
+   "cabin": "First",
+   "intl": true,
+   "dur": 723,
+   "km": 9361
+  },
+  {
+   "date": "2020-10-04",
+   "o": "FRA",
+   "d": "CPH",
+   "fn": "NW616",
+   "cabin": "First",
+   "intl": true,
+   "dur": 85,
+   "km": 679
+  },
+  {
+   "date": "2020-11-15",
+   "o": "CPH",
+   "d": "NCE",
+   "fn": "OX619",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 137,
+   "km": 1385
+  },
+  {
+   "date": "2020-11-21",
+   "o": "NCE",
+   "d": "CPH",
+   "fn": "OX426",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 137,
+   "km": 1385
+  },
+  {
+   "date": "2021-01-01",
+   "o": "CPH",
+   "d": "KEF",
+   "fn": "KZ67",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 193,
+   "km": 2144
+  },
+  {
+   "date": "2021-01-06",
+   "o": "KEF",
+   "d": "CPH",
+   "fn": "KZ590",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 193,
+   "km": 2144
+  },
+  {
+   "date": "2021-02-27",
+   "o": "CPH",
+   "d": "AMS",
+   "fn": "PX449",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 82,
+   "km": 633
+  },
+  {
+   "date": "2021-02-27",
+   "o": "AMS",
+   "d": "CPT",
+   "fn": "PX167",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 747,
+   "km": 9687
+  },
+  {
+   "date": "2021-03-12",
+   "o": "CPT",
+   "d": "AMS",
+   "fn": "PX573",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 747,
+   "km": 9687
+  },
+  {
+   "date": "2021-03-12",
+   "o": "AMS",
+   "d": "CPH",
+   "fn": "PX140",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 82,
+   "km": 633
+  },
+  {
+   "date": "2021-06-28",
+   "o": "CPH",
+   "d": "BER",
+   "fn": "PX593",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 62,
+   "km": 366
+  },
+  {
+   "date": "2021-06-30",
+   "o": "BER",
+   "d": "CPH",
+   "fn": "PX855",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 62,
+   "km": 366
+  },
+  {
+   "date": "2021-08-27",
+   "o": "CPH",
+   "d": "LIS",
+   "fn": "NW615",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 217,
+   "km": 2472
+  },
+  {
+   "date": "2021-09-03",
+   "o": "LIS",
+   "d": "CPH",
+   "fn": "NW604",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 217,
+   "km": 2472
+  },
+  {
+   "date": "2021-12-28",
+   "o": "CPH",
+   "d": "LHR",
+   "fn": "KZ401",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 107,
+   "km": 979
+  },
+  {
+   "date": "2021-12-28",
+   "o": "LHR",
+   "d": "LAX",
+   "fn": "KZ119",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 679,
+   "km": 8760
+  },
+  {
+   "date": "2022-01-07",
+   "o": "LAX",
+   "d": "LHR",
+   "fn": "KZ580",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 679,
+   "km": 8760
+  },
+  {
+   "date": "2022-01-07",
+   "o": "LHR",
+   "d": "CPH",
+   "fn": "KZ749",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 107,
+   "km": 979
+  },
+  {
+   "date": "2022-02-19",
+   "o": "CPH",
+   "d": "PRG",
+   "fn": "OX81",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 81,
+   "km": 623
+  },
+  {
+   "date": "2022-02-22",
+   "o": "PRG",
+   "d": "CPH",
+   "fn": "OX653",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 81,
+   "km": 623
+  },
+  {
+   "date": "2022-04-24",
+   "o": "CPH",
+   "d": "TOS",
+   "fn": "LU716",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 152,
+   "km": 1594
+  },
+  {
+   "date": "2022-04-28",
+   "o": "TOS",
+   "d": "CPH",
+   "fn": "LU564",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 152,
+   "km": 1594
+  },
+  {
+   "date": "2022-07-26",
+   "o": "CPH",
+   "d": "IST",
+   "fn": "PX496",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 180,
+   "km": 1978
+  },
+  {
+   "date": "2022-07-26",
+   "o": "IST",
+   "d": "BKK",
+   "fn": "PX619",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 587,
+   "km": 7512
+  },
+  {
+   "date": "2022-08-11",
+   "o": "BKK",
+   "d": "IST",
+   "fn": "PX965",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 587,
+   "km": 7512
+  },
+  {
+   "date": "2022-08-11",
+   "o": "IST",
+   "d": "CPH",
+   "fn": "PX484",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 180,
+   "km": 1978
+  },
+  {
+   "date": "2022-10-31",
+   "o": "CPH",
+   "d": "FCO",
+   "fn": "PX274",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 148,
+   "km": 1537
+  },
+  {
+   "date": "2022-11-05",
+   "o": "FCO",
+   "d": "CPH",
+   "fn": "PX833",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 148,
+   "km": 1537
+  },
+  {
+   "date": "2023-01-02",
+   "o": "CPH",
+   "d": "MAD",
+   "fn": "KZ103",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 186,
+   "km": 2060
+  },
+  {
+   "date": "2023-01-02",
+   "o": "MAD",
+   "d": "EZE",
+   "fn": "KZ608",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 777,
+   "km": 10085
+  },
+  {
+   "date": "2023-01-17",
+   "o": "EZE",
+   "d": "MAD",
+   "fn": "KZ327",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 777,
+   "km": 10085
+  },
+  {
+   "date": "2023-01-17",
+   "o": "MAD",
+   "d": "CPH",
+   "fn": "KZ557",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 186,
+   "km": 2060
+  },
+  {
+   "date": "2023-04-25",
+   "o": "CPH",
+   "d": "ZRH",
+   "fn": "PX766",
+   "cabin": "Private Jet",
+   "intl": true,
+   "dur": 105,
+   "km": 950
+  },
+  {
+   "date": "2023-04-28",
+   "o": "ZRH",
+   "d": "CPH",
+   "fn": "PX479",
+   "cabin": "Private Jet",
+   "intl": true,
+   "dur": 105,
+   "km": 950
+  },
+  {
+   "date": "2023-07-08",
+   "o": "CPH",
+   "d": "EDI",
+   "fn": "OX94",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 109,
+   "km": 1001
+  },
+  {
+   "date": "2023-07-11",
+   "o": "EDI",
+   "d": "CPH",
+   "fn": "OX140",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 109,
+   "km": 1001
+  },
+  {
+   "date": "2023-10-19",
+   "o": "CPH",
+   "d": "DXB",
+   "fn": "LU188",
+   "cabin": "First",
+   "intl": true,
+   "dur": 389,
+   "km": 4818
+  },
+  {
+   "date": "2023-10-19",
+   "o": "DXB",
+   "d": "SYD",
+   "fn": "LU795",
+   "cabin": "First",
+   "intl": true,
+   "dur": 921,
+   "km": 12044
+  },
+  {
+   "date": "2023-11-09",
+   "o": "SYD",
+   "d": "DXB",
+   "fn": "LU370",
+   "cabin": "First",
+   "intl": true,
+   "dur": 921,
+   "km": 12044
+  },
+  {
+   "date": "2023-11-09",
+   "o": "DXB",
+   "d": "CPH",
+   "fn": "LU175",
+   "cabin": "First",
+   "intl": true,
+   "dur": 389,
+   "km": 4818
+  },
+  {
+   "date": "2024-02-14",
+   "o": "CPH",
+   "d": "ATH",
+   "fn": "LU60",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 192,
+   "km": 2139
+  },
+  {
+   "date": "2024-02-22",
+   "o": "ATH",
+   "d": "CPH",
+   "fn": "LU704",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 192,
+   "km": 2139
+  },
+  {
+   "date": "2024-04-06",
+   "o": "CPH",
+   "d": "AMS",
+   "fn": "OX606",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 82,
+   "km": 633
+  },
+  {
+   "date": "2024-04-06",
+   "o": "AMS",
+   "d": "YVR",
+   "fn": "OX828",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 602,
+   "km": 7707
+  },
+  {
+   "date": "2024-04-17",
+   "o": "YVR",
+   "d": "AMS",
+   "fn": "OX916",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 602,
+   "km": 7707
+  },
+  {
+   "date": "2024-04-17",
+   "o": "AMS",
+   "d": "CPH",
+   "fn": "OX857",
+   "cabin": "Premium Economy",
+   "intl": true,
+   "dur": 82,
+   "km": 633
+  },
+  {
+   "date": "2024-07-01",
+   "o": "CPH",
+   "d": "RAK",
+   "fn": "PX731",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 264,
+   "km": 3120
+  },
+  {
+   "date": "2024-07-07",
+   "o": "RAK",
+   "d": "CPH",
+   "fn": "PX378",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 264,
+   "km": 3120
+  },
+  {
+   "date": "2024-10-26",
+   "o": "CPH",
+   "d": "LIS",
+   "fn": "LU613",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 217,
+   "km": 2472
+  },
+  {
+   "date": "2024-10-26",
+   "o": "LIS",
+   "d": "GIG",
+   "fn": "LU836",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 602,
+   "km": 7715
+  },
+  {
+   "date": "2024-11-07",
+   "o": "GIG",
+   "d": "LIS",
+   "fn": "LU487",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 602,
+   "km": 7715
+  },
+  {
+   "date": "2024-11-07",
+   "o": "LIS",
+   "d": "CPH",
+   "fn": "LU90",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 217,
+   "km": 2472
+  },
+  {
+   "date": "2024-12-23",
+   "o": "CPH",
+   "d": "HEL",
+   "fn": "PX505",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 101,
+   "km": 892
+  },
+  {
+   "date": "2024-12-23",
+   "o": "HEL",
+   "d": "ICN",
+   "fn": "PX733",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 552,
+   "km": 7033
+  },
+  {
+   "date": "2025-01-02",
+   "o": "ICN",
+   "d": "HEL",
+   "fn": "PX700",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 552,
+   "km": 7033
+  },
+  {
+   "date": "2025-01-02",
+   "o": "HEL",
+   "d": "CPH",
+   "fn": "PX86",
+   "cabin": "Business",
+   "intl": true,
+   "dur": 101,
+   "km": 892
+  },
+  {
+   "date": "2025-02-13",
+   "o": "CPH",
+   "d": "VIE",
+   "fn": "PX682",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 99,
+   "km": 877
+  },
+  {
+   "date": "2025-02-16",
+   "o": "VIE",
+   "d": "CPH",
+   "fn": "PX611",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 99,
+   "km": 877
+  },
+  {
+   "date": "2025-05-19",
+   "o": "CPH",
+   "d": "CDG",
+   "fn": "PX753",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 109,
+   "km": 1004
+  },
+  {
+   "date": "2025-05-19",
+   "o": "CDG",
+   "d": "NBO",
+   "fn": "PX415",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 513,
+   "km": 6495
+  },
+  {
+   "date": "2025-05-31",
+   "o": "NBO",
+   "d": "CDG",
+   "fn": "PX928",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 513,
+   "km": 6495
+  },
+  {
+   "date": "2025-05-31",
+   "o": "CDG",
+   "d": "CPH",
+   "fn": "PX704",
+   "cabin": "Economy",
+   "intl": true,
+   "dur": 109,
+   "km": 1004
+  }
+ ],
+ "airports": {
+  "CPH": {
+   "iata": "CPH",
+   "name": "Copenhagen",
+   "city": "Copenhagen",
+   "country": "Denmark",
+   "lat": 55.618,
+   "lon": 12.656
+  },
+  "AMS": {
+   "iata": "AMS",
+   "name": "Schiphol",
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "lat": 52.309,
+   "lon": 4.764
+  },
+  "ARN": {
+   "iata": "ARN",
+   "name": "Arlanda",
+   "city": "Stockholm",
+   "country": "Sweden",
+   "lat": 59.652,
+   "lon": 17.919
+  },
+  "ATH": {
+   "iata": "ATH",
+   "name": "Athens",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.936,
+   "lon": 23.944
+  },
+  "ATL": {
+   "iata": "ATL",
+   "name": "Hartsfield-Jackson",
+   "city": "Atlanta",
+   "country": "USA",
+   "lat": 33.637,
+   "lon": -84.428
+  },
+  "AUH": {
+   "iata": "AUH",
+   "name": "Zayed",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "lat": 24.433,
+   "lon": 54.651
+  },
+  "BCN": {
+   "iata": "BCN",
+   "name": "El Prat",
+   "city": "Barcelona",
+   "country": "Spain",
+   "lat": 41.297,
+   "lon": 2.078
+  },
+  "BER": {
+   "iata": "BER",
+   "name": "Brandenburg",
+   "city": "Berlin",
+   "country": "Germany",
+   "lat": 52.367,
+   "lon": 13.503
+  },
+  "BKK": {
+   "iata": "BKK",
+   "name": "Suvarnabhumi",
+   "city": "Bangkok",
+   "country": "Thailand",
+   "lat": 13.69,
+   "lon": 100.75
+  },
+  "BOG": {
+   "iata": "BOG",
+   "name": "El Dorado",
+   "city": "Bogota",
+   "country": "Colombia",
+   "lat": 4.702,
+   "lon": -74.147
+  },
+  "BOS": {
+   "iata": "BOS",
+   "name": "Logan",
+   "city": "Boston",
+   "country": "USA",
+   "lat": 42.364,
+   "lon": -71.005
+  },
+  "BRU": {
+   "iata": "BRU",
+   "name": "Brussels",
+   "city": "Brussels",
+   "country": "Belgium",
+   "lat": 50.901,
+   "lon": 4.484
+  },
+  "BUD": {
+   "iata": "BUD",
+   "name": "Budapest",
+   "city": "Budapest",
+   "country": "Hungary",
+   "lat": 47.437,
+   "lon": 19.256
+  },
+  "CAI": {
+   "iata": "CAI",
+   "name": "Cairo",
+   "city": "Cairo",
+   "country": "Egypt",
+   "lat": 30.122,
+   "lon": 31.406
+  },
+  "CDG": {
+   "iata": "CDG",
+   "name": "Charles de Gaulle",
+   "city": "Paris",
+   "country": "France",
+   "lat": 49.01,
+   "lon": 2.548
+  },
+  "CPT": {
+   "iata": "CPT",
+   "name": "Cape Town",
+   "city": "Cape Town",
+   "country": "South Africa",
+   "lat": -33.965,
+   "lon": 18.602
+  },
+  "DEL": {
+   "iata": "DEL",
+   "name": "Indira Gandhi",
+   "city": "Delhi",
+   "country": "India",
+   "lat": 28.566,
+   "lon": 77.103
+  },
+  "DOH": {
+   "iata": "DOH",
+   "name": "Hamad",
+   "city": "Doha",
+   "country": "Qatar",
+   "lat": 25.273,
+   "lon": 51.608
+  },
+  "DUB": {
+   "iata": "DUB",
+   "name": "Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "lat": 53.421,
+   "lon": -6.27
+  },
+  "DXB": {
+   "iata": "DXB",
+   "name": "Dubai",
+   "city": "Dubai",
+   "country": "UAE",
+   "lat": 25.253,
+   "lon": 55.364
+  },
+  "EDI": {
+   "iata": "EDI",
+   "name": "Edinburgh",
+   "city": "Edinburgh",
+   "country": "UK",
+   "lat": 55.95,
+   "lon": -3.373
+  },
+  "EZE": {
+   "iata": "EZE",
+   "name": "Ezeiza",
+   "city": "Buenos Aires",
+   "country": "Argentina",
+   "lat": -34.822,
+   "lon": -58.536
+  },
+  "FCO": {
+   "iata": "FCO",
+   "name": "Fiumicino",
+   "city": "Rome",
+   "country": "Italy",
+   "lat": 41.8,
+   "lon": 12.239
+  },
+  "FRA": {
+   "iata": "FRA",
+   "name": "Frankfurt",
+   "city": "Frankfurt",
+   "country": "Germany",
+   "lat": 50.033,
+   "lon": 8.571
+  },
+  "GIG": {
+   "iata": "GIG",
+   "name": "Galeao",
+   "city": "Rio",
+   "country": "Brazil",
+   "lat": -22.81,
+   "lon": -43.251
+  },
+  "GRU": {
+   "iata": "GRU",
+   "name": "Guarulhos",
+   "city": "Sao Paulo",
+   "country": "Brazil",
+   "lat": -23.436,
+   "lon": -46.473
+  },
+  "HEL": {
+   "iata": "HEL",
+   "name": "Vantaa",
+   "city": "Helsinki",
+   "country": "Finland",
+   "lat": 60.317,
+   "lon": 24.963
+  },
+  "HKG": {
+   "iata": "HKG",
+   "name": "Hong Kong",
+   "city": "Hong Kong",
+   "country": "Hong Kong",
+   "lat": 22.308,
+   "lon": 113.915
+  },
+  "HND": {
+   "iata": "HND",
+   "name": "Haneda",
+   "city": "Tokyo",
+   "country": "Japan",
+   "lat": 35.549,
+   "lon": 139.78
+  },
+  "ICN": {
+   "iata": "ICN",
+   "name": "Incheon",
+   "city": "Seoul",
+   "country": "South Korea",
+   "lat": 37.46,
+   "lon": 126.441
+  },
+  "IST": {
+   "iata": "IST",
+   "name": "Istanbul",
+   "city": "Istanbul",
+   "country": "Turkey",
+   "lat": 41.275,
+   "lon": 28.752
+  },
+  "JFK": {
+   "iata": "JFK",
+   "name": "Kennedy",
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.641,
+   "lon": -73.778
+  },
+  "JNB": {
+   "iata": "JNB",
+   "name": "Tambo",
+   "city": "Johannesburg",
+   "country": "South Africa",
+   "lat": -26.137,
+   "lon": 28.246
+  },
+  "KEF": {
+   "iata": "KEF",
+   "name": "Keflavik",
+   "city": "Reykjavik",
+   "country": "Iceland",
+   "lat": 63.985,
+   "lon": -22.606
+  },
+  "KUL": {
+   "iata": "KUL",
+   "name": "Kuala Lumpur",
+   "city": "Kuala Lumpur",
+   "country": "Malaysia",
+   "lat": 2.746,
+   "lon": 101.71
+  },
+  "LAX": {
+   "iata": "LAX",
+   "name": "Los Angeles",
+   "city": "Los Angeles",
+   "country": "USA",
+   "lat": 33.942,
+   "lon": -118.409
+  },
+  "LHR": {
+   "iata": "LHR",
+   "name": "Heathrow",
+   "city": "London",
+   "country": "UK",
+   "lat": 51.47,
+   "lon": -0.454
+  },
+  "LIM": {
+   "iata": "LIM",
+   "name": "Jorge Chavez",
+   "city": "Lima",
+   "country": "Peru",
+   "lat": -12.022,
+   "lon": -77.114
+  },
+  "LIS": {
+   "iata": "LIS",
+   "name": "Lisbon",
+   "city": "Lisbon",
+   "country": "Portugal",
+   "lat": 38.774,
+   "lon": -9.134
+  },
+  "MAD": {
+   "iata": "MAD",
+   "name": "Barajas",
+   "city": "Madrid",
+   "country": "Spain",
+   "lat": 40.472,
+   "lon": -3.561
+  },
+  "MEL": {
+   "iata": "MEL",
+   "name": "Tullamarine",
+   "city": "Melbourne",
+   "country": "Australia",
+   "lat": -37.673,
+   "lon": 144.843
+  },
+  "MEX": {
+   "iata": "MEX",
+   "name": "Benito Juarez",
+   "city": "Mexico City",
+   "country": "Mexico",
+   "lat": 19.436,
+   "lon": -99.072
+  },
+  "MIA": {
+   "iata": "MIA",
+   "name": "Miami",
+   "city": "Miami",
+   "country": "USA",
+   "lat": 25.793,
+   "lon": -80.291
+  },
+  "MUC": {
+   "iata": "MUC",
+   "name": "Munich",
+   "city": "Munich",
+   "country": "Germany",
+   "lat": 48.354,
+   "lon": 11.786
+  },
+  "MXP": {
+   "iata": "MXP",
+   "name": "Malpensa",
+   "city": "Milan",
+   "country": "Italy",
+   "lat": 45.631,
+   "lon": 8.728
+  },
+  "NBO": {
+   "iata": "NBO",
+   "name": "Jomo Kenyatta",
+   "city": "Nairobi",
+   "country": "Kenya",
+   "lat": -1.319,
+   "lon": 36.928
+  },
+  "NCE": {
+   "iata": "NCE",
+   "name": "Nice",
+   "city": "Nice",
+   "country": "France",
+   "lat": 43.658,
+   "lon": 7.216
+  },
+  "ORD": {
+   "iata": "ORD",
+   "name": "O'Hare",
+   "city": "Chicago",
+   "country": "USA",
+   "lat": 41.979,
+   "lon": -87.905
+  },
+  "OSL": {
+   "iata": "OSL",
+   "name": "Gardermoen",
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 60.194,
+   "lon": 11.1
+  },
+  "PRG": {
+   "iata": "PRG",
+   "name": "Vaclav Havel",
+   "city": "Prague",
+   "country": "Czechia",
+   "lat": 50.101,
+   "lon": 14.26
+  },
+  "RAK": {
+   "iata": "RAK",
+   "name": "Menara",
+   "city": "Marrakesh",
+   "country": "Morocco",
+   "lat": 31.607,
+   "lon": -8.036
+  },
+  "SCL": {
+   "iata": "SCL",
+   "name": "Santiago",
+   "city": "Santiago",
+   "country": "Chile",
+   "lat": -33.393,
+   "lon": -70.786
+  },
+  "SEA": {
+   "iata": "SEA",
+   "name": "Seattle-Tacoma",
+   "city": "Seattle",
+   "country": "USA",
+   "lat": 47.45,
+   "lon": -122.309
+  },
+  "SFO": {
+   "iata": "SFO",
+   "name": "San Francisco",
+   "city": "San Francisco",
+   "country": "USA",
+   "lat": 37.619,
+   "lon": -122.375
+  },
+  "SIN": {
+   "iata": "SIN",
+   "name": "Changi",
+   "city": "Singapore",
+   "country": "Singapore",
+   "lat": 1.359,
+   "lon": 103.989
+  },
+  "SYD": {
+   "iata": "SYD",
+   "name": "Kingsford Smith",
+   "city": "Sydney",
+   "country": "Australia",
+   "lat": -33.946,
+   "lon": 151.177
+  },
+  "TOS": {
+   "iata": "TOS",
+   "name": "Tromso",
+   "city": "Tromso",
+   "country": "Norway",
+   "lat": 69.683,
+   "lon": 18.919
+  },
+  "VIE": {
+   "iata": "VIE",
+   "name": "Vienna",
+   "city": "Vienna",
+   "country": "Austria",
+   "lat": 48.11,
+   "lon": 16.57
+  },
+  "YUL": {
+   "iata": "YUL",
+   "name": "Trudeau",
+   "city": "Montreal",
+   "country": "Canada",
+   "lat": 45.471,
+   "lon": -73.741
+  },
+  "YVR": {
+   "iata": "YVR",
+   "name": "Vancouver",
+   "city": "Vancouver",
+   "country": "Canada",
+   "lat": 49.194,
+   "lon": -123.184
+  },
+  "YYZ": {
+   "iata": "YYZ",
+   "name": "Pearson",
+   "city": "Toronto",
+   "country": "Canada",
+   "lat": 43.677,
+   "lon": -79.631
+  },
+  "ZRH": {
+   "iata": "ZRH",
+   "name": "Zurich",
+   "city": "Zurich",
+   "country": "Switzerland",
+   "lat": 47.458,
+   "lon": 8.548
+  }
+ }
+}

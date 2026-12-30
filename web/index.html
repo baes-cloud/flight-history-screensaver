@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Flight history</title>
+<style>
+  @font-face { font-family: Manrope; src: local("Manrope"), url(/fonts/Manrope.ttf) format("truetype"); font-weight: 200 800; }
+  :root { --tile:#111416; --bg:#1E2326; --ink:#EDF2EF; --mute:#A7B4B1; --line:#3F494E; --land:rgba(167,180,177,.42); --surface:#293034; --edge:64px; }
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:var(--bg); cursor:none; }
+  #stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; color:var(--ink); font-family:Manrope,system-ui,sans-serif; font-feature-settings:"tnum"; }
+  #base { transition:opacity 4s ease; }
+  #stage.photos #base { opacity:.65; }
+  .shot { position:absolute; border-radius:10px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.55);
+          opacity:0; transform:translateY(46px) scale(.96) rotate(var(--tilt)); transition:opacity 3.5s ease, transform 4.5s cubic-bezier(.2,.7,.2,1); }
+  .shot.in { opacity:1; transform:translateY(0) scale(1) rotate(var(--tilt)); }
+  .shot.out { opacity:0; transform:translateY(-36px) scale(1.02) rotate(var(--tilt)); }
+  .shot div { overflow:hidden; }
+  .shot img { display:block; width:100%; height:100%; animation:drift 24s linear forwards; }
+  @keyframes drift { to { transform:scale(1.07); } }
+  canvas { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+  /* split-flap tiles */
+  .flaps { display:flex; gap:var(--gap,3px); --w:30px; --h:44px; }
+  .tile { position:relative; width:var(--w); height:var(--h); flex:none; perspective:220px; }
+  .tile i { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border-radius:3px; background:var(--tile,#1e1f22); color:#f8f6ee;
+            box-shadow:0 2px 4px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05);
+            font:800 calc(var(--h) * .6)/1 'Helvetica Neue',Arial,sans-serif; font-style:normal; backface-visibility:hidden; transition:transform 1.6s cubic-bezier(.34,.08,.2,1); transition-delay:inherit; }
+  .tile i + i { transform:rotateX(180deg); }
+  .tile.flipped i { transform:rotateX(-180deg); }
+  .tile.flipped i + i { transform:rotateX(0); }
+  .tile::after { content:""; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background:#000; opacity:.85; z-index:2; }
+  /* departures board. It and the footer sit above the photos. */
+  .board { position:absolute; z-index:2; left:0; top:0; width:1920px; height:296px; padding:18px var(--edge) 0; background:var(--surface); }
+  /* the heading is only signage: small and muted, so the flight rows are read first */
+  .head { display:flex; align-items:center; gap:14px; height:60px; font-weight:800; font-size:22px; letter-spacing:.32em; color:var(--mute); }
+  .head > svg { width:28px; height:28px; }
+  .led { margin-left:auto; display:flex; gap:7px; height:64px; margin-top:-4px; }
+  .led svg { width:auto; height:100%; transform:skewX(-6deg); }
+  .led polygon { fill:#8CBDB5; opacity:.08; }
+  .led polygon.on { opacity:1; filter:drop-shadow(0 0 3px rgba(140,189,181,.35)); }
+  .row { display:grid; grid-template-columns:279px 253px 151px 330px 330px 202px 1fr; column-gap:36px; align-items:center; height:56px; border-top:1px solid var(--line); }
+  .labels { height:36px; border-top:0; font-size:18px; font-weight:700; letter-spacing:.16em; color:var(--mute); }
+  .row .flaps { --w:23.5px; --h:48px; --gap:2px; }
+  .row .flaps i { font-size:calc(var(--h) * .58); }
+  .row.empty .flaps { opacity:.45; }
+  .lamps { display:flex; justify-content:flex-end; gap:12px; }
+  .lamps i { width:20px; height:20px; border-radius:50%; background:#4a4a36; }
+  .row.live .lamps i { background:#F5D76E; box-shadow:0 0 12px #F5D76E; }
+  /* one footer band to match the board: lifetime figures left, the split by class as a single bar right */
+  .foot { position:absolute; z-index:2; left:0; bottom:0; width:1920px; height:84px; padding:0 var(--edge); background:var(--surface); display:flex; align-items:center; justify-content:space-between; }
+  .stats { display:flex; gap:40px; font-size:18px; font-weight:600; color:var(--mute); }
+  .stats b { font-weight:800; font-size:22px; color:var(--ink); margin-right:8px; }
+  .classes { width:660px; }
+  .bar { display:flex; gap:3px; height:8px; margin-bottom:9px; border-radius:4px; overflow:hidden; }
+  .bar i { min-width:4px; }
+  .legend { display:flex; justify-content:space-between; font-size:17px; font-weight:600; color:var(--mute); }
+  .legend b { font-weight:800; font-size:18px; color:var(--ink); margin-right:6px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:1px; }
+  /* the Google TVs: no slow zoom inside each photo, and a cheaper shadow */
+  .tv .shot img { animation:none; }
+  .tv .shot { box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.45); }
+</style>
+</head>
+<body class="night">
+<div id="stage">
+  <canvas id="base" width="1920" height="1080"></canvas>
+  <canvas id="fly" width="1920" height="1080"></canvas>
+  <div class="board">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="22" height="22" rx="3"/><path fill="currentColor" stroke="none" transform="rotate(-18 12 12)" d="M4 13.2l1.6-.3 2 1.3 3.5-.8-3.300-4.9 1.700-.4 5.400 4.3 3.500-.8c1.900-.3 2.200 1.500.500 2L7.500 17z"/><path d="M5 19.500h14"/></svg>
+      DEPARTURES<div class="led" id="clock"></div>
+    </div>
+    <div class="row labels"><span>DATE</span><span>AIRLINE</span><span>FLIGHT</span><span>FROM</span><span>DESTINATION</span><span>CLASS</span></div>
+    <div id="rows"></div>
+  </div>
+  <div class="foot">
+    <div class="stats">
+      <div><b id="nF"></b><span>flights</span></div>
+      <div><b id="nK"></b><span>kilometres</span></div>
+      <div><b id="nA"></b><span>airports</span></div>
+      <div><b id="nC"></b><span>countries</span></div>
+    </div>
+    <div class="classes"><div class="bar" id="bar"></div><div class="legend" id="key"></div></div>
+  </div>
+</div>
+<script src="/world.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const stage = $("stage"), base = $("base").getContext("2d"), fly = $("fly").getContext("2d");
+function fit() {
+  const s = Math.min(Math.min(innerWidth,screen.width) / 1920, Math.min(innerHeight,screen.height) / 1080);
+  stage.style.transform = `scale(${s}) translate(-50%,-50%)`;
+}
+addEventListener("resize", fit); fit();
+if (/Android.*; wv\)/.test(navigator.userAgent)) document.documentElement.classList.add("tv");
+
+// One character per tile; a tile only flips when its character changes, rippling left to right.
+function flap(el, text) {
+  text = String(text).toUpperCase();
+  while (el.children.length < text.length) {
+    const t = document.createElement("div"); t.className = "tile"; t.innerHTML = "<i></i><i></i>"; t.dataset.c = " "; el.appendChild(t);
+  }
+  while (el.children.length > text.length) el.lastChild.remove();
+  el.offsetWidth;   // new tiles need a first paint to flip from
+  [...el.children].forEach((t, i) => {
+    if (t.dataset.c === text[i]) return;
+    t.style.transitionDelay = i * 110 + "ms";
+    t.children[t.classList.contains("flipped") ? 0 : 1].textContent = text[i];
+    t.classList.toggle("flipped");
+    t.dataset.c = text[i];
+  });
+}
+
+// Longitude in the middle of the map. Pick one that keeps your routes off the edge: ?lon=75 suits Australia and Asia.
+const Q = new URLSearchParams(location.search);
+const LON0 = Q.has("lon") ? Number(Q.get("lon")) : 10, K = 1920 / 360, TOP = 300, LATMAX = 72, LATMIN = -52;
+const X = lon => ((((lon - LON0 + 180) % 360) + 360) % 360) * K;
+const Y = lat => TOP + (LATMAX - lat) * K;
+
+const AIRLINES = {};   // code to name, filled from /airlines.json
+const CABINS = ["Private Jet", "First", "Business", "Premium Economy", "Economy"];
+const LABEL = c => c === "Private Jet" ? "Private" : c.replace(" Economy", "");
+const PAL = ["#EDF2EF", "#E6BCB6", "#8CBDB5", "#D3D69A", "#8FB3C2"];   // one colour per class, in CABINS order
+let flights = [], airports = {}, dots = [];
+
+function decode() {
+  const g = window.worldGeo;
+  if (!g) return [];
+  const dec = (s, [x, y]) => {
+    const out = [];
+    for (let i = 0; i < s.length; i += 2) {
+      const a = s.charCodeAt(i) - 64, b = s.charCodeAt(i + 1) - 64;
+      x += (a >> 1) ^ -(a & 1); y += (b >> 1) ^ -(b & 1);
+      out.push([x / 1024, y / 1024]);
+    }
+    return out;
+  };
+  const rings = [];
+  for (const f of g.features) {
+    const q = f.geometry, multi = q.type === "MultiPolygon";
+    (multi ? q.coordinates : [q.coordinates]).forEach((poly, i) => poly.forEach((r, j) => {
+      const off = multi ? q.encodeOffsets[i][j] : q.encodeOffsets[j];
+      rings.push(typeof r === "string" ? dec(r, off) : r);
+    }));
+  }
+  return rings;
+}
+
+// Dotted land: paint the outlines off screen, then keep the grid points that fall inside.
+function landDots() {
+  const c = document.createElement("canvas"); c.width = 1920; c.height = 1080;
+  const o = c.getContext("2d");
+  for (const ring of decode()) {
+    for (const shift of [-1920, 0, 1920]) {
+      o.beginPath();
+      let prev = null;
+      for (const [lon, lat] of ring) {
+        let x = X(lon);
+        if (prev !== null) { while (x - prev > 960) x -= 1920; while (prev - x > 960) x += 1920; }
+        prev = x;
+        o.lineTo(x + shift, Y(lat));
+      }
+      o.fill();
+    }
+  }
+  const data = o.getImageData(0, 0, 1920, 1080).data, STEP = 10;
+  dots = [];
+  for (let y = TOP; y < Y(LATMIN); y += STEP)
+    for (let x = STEP / 2; x < 1920; x += STEP)
+      if (data[(y * 1920 + x | 0) * 4 + 3] > 120) dots.push([x, y]);
+}
+
+// Great circle as screen points, split if it crosses the map's edge.
+function path(a, b) {
+  const R = Math.PI / 180;
+  const v = p => [Math.cos(p.lat * R) * Math.cos(p.lon * R), Math.cos(p.lat * R) * Math.sin(p.lon * R), Math.sin(p.lat * R)];
+  const p = v(a), q = v(b), d = Math.acos(Math.min(1, p[0] * q[0] + p[1] * q[1] + p[2] * q[2]));
+  const pts = [];
+  for (let i = 0; i <= 80; i++) {
+    const f = i / 80, A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
+    const x = A * p[0] + B * q[0], y = A * p[1] + B * q[1], z = A * p[2] + B * q[2];
+    pts.push([X(Math.atan2(y, x) / R), Y(Math.atan2(z, Math.hypot(x, y)) / R)]);
+  }
+  return pts;
+}
+function stroke(ctx, pts) {
+  ctx.beginPath();
+  pts.forEach((p, i) => (i && Math.abs(p[0] - pts[i - 1][0]) < 960) ? ctx.lineTo(...p) : ctx.moveTo(...p));
+  ctx.stroke();
+}
+const colour = f => PAL[CABINS.indexOf(f.cabin)];
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+
+// Every route stays on the map, faint; the day being remembered is drawn brighter on top.
+function route(ctx, f, alpha, width) {
+  ctx.strokeStyle = colour(f); ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.lineCap = "round"; stroke(ctx, f.path);
+  ctx.globalAlpha = 1;
+}
+function dot(ctx, code, r) {
+  const a = airports[code];
+  ctx.fillStyle = "#EDF2EF";
+  ctx.beginPath(); ctx.arc(X(a.lon), Y(a.lat), r, 0, 7); ctx.fill();
+}
+function repaint() {
+  base.clearRect(0, 0, 1920, 1080);
+  base.fillStyle = getComputedStyle(document.body).getPropertyValue("--land");
+  for (const [x, y] of dots) { base.beginPath(); base.arc(x, y, 2.7, 0, 7); base.fill(); }
+  for (const f of flights) { route(base, f, .3, 1.6); dot(base, f.o, 3.2); dot(base, f.d, 3.2); }
+  const counts = CABINS.map(c => flights.filter(f => f.cabin === c).length);
+  $("bar").innerHTML = counts.map((n, i) => n ? `<i style="flex:${n} 0 0;background:${PAL[i]}"></i>` : "").join("");
+  $("key").innerHTML = counts.map((n, i) => n ? `<span><i style="background:${PAL[i]}"></i><b>${n}</b>${LABEL(CABINS[i])}</span>` : "").join("");
+}
+$("rows").innerHTML = `<div class="row">${'<div class="flaps"></div>'.repeat(6)}<div class="lamps"><i></i></div></div>`.repeat(3);
+function totals() {
+  const codes = new Set(flights.flatMap(f => [f.o, f.d]));
+  const num = (id, v) => $(id).textContent = v.toLocaleString();
+  num("nF", flights.length);
+  num("nK", flights.reduce((s, f) => s + f.km, 0));
+  num("nA", codes.size);
+  num("nC", new Set([...codes].map(c => airports[c].country)).size);
+}
+
+// One travel day at a time, in random order: its legs fly, then its photos land one by one and stack up.
+const speed = Number(Q.get("speed")) || 1;
+const FLY = 6000 / speed, SHOW = 6500 / speed, HOLD = 9000 / speed, PILE = 8;
+let days = [], bag = [], day = null, t0 = 0, drawn = 0, landed = false;
+
+function nextDay() {
+  // each round plays every day with photos, domestic too; the First/Business international days
+  // take every other turn, coming round again until the rest have all been shown
+  const shuffle = a => [...a].sort(() => Math.random() - .5);
+  if (!bag.length) {
+    const best = shuffle(days.filter(d => d.best)), rest = shuffle(days.filter(d => !d.best));
+    const n = Math.max(best.length, rest.length);
+    for (let i = 0; i < n; i++) {
+      if (rest.length && i < rest.length) bag.push(rest[i]);
+      if (best.length && (i < best.length || rest.length)) bag.push(best[i % best.length]);
+    }
+  }
+  return bag.pop();
+}
+function begin(d) {
+  day = d; t0 = 0;
+  const legs = d.legs, first = legs[0];
+  const date = `${d.date.slice(8)} ${"JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ")[d.date.slice(5, 7) - 1]} ${d.date.slice(0, 4)}`;
+  // three fixed rows, like a real board: spare ones stay blank
+  [...$("rows").children].forEach((row, i) => {
+    const f = legs[i];
+    row.classList.toggle("empty", !f);
+    const text = f ? [date, AIRLINES[f.fn.match(/^([A-Z]{3}(?=\d)|[A-Z0-9]{2})/)?.[0]] || "", f.fn, airports[f.o].city, airports[f.d].city, LABEL(f.cabin)] : ["", "", "", "", "", ""];
+    row.querySelectorAll(".flaps").forEach((el, j) => { const n = [11, 10, 6, 13, 13, 8][j]; flap(el, text[j].slice(0, n).padEnd(n)); });
+  });
+  // photos sit on the side of the map away from the day's route
+  const mid = legs.reduce((s, f) => s + f.path[40][0], 0) / legs.length;
+  show(d, 0, mid < 960);
+}
+function load(p) {
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "/photos/" + encodeURIComponent(p.f); });
+}
+async function show(d, n, onRight) {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  await wait(n ? 0 : FLY * d.legs.length);
+  // A trip's photos pile up: each lands in its own patch of the screen, big enough to overlap its neighbours a little.
+  // Four columns by two rows between the title and the totals, filled in random order.
+  const spots = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - .5);
+  // the first one goes on the side away from the day's route
+  const firstAway = spots.findIndex(k => (k % 4 >= 2) === onRight);
+  spots.unshift(...spots.splice(firstAway, 1));
+  const cards = [];
+  let shown = 0;
+  for (const p of d.photos) {
+    const img = await load(p);
+    if (!img) continue;
+    stage.classList.add("photos");
+    const k = Math.min(600 / p.w, 400 / p.h) * (.88 + Math.random() * .12), w = Math.round(p.w * k), h = Math.round(p.h * k);
+    const spot = spots[shown++ % spots.length];
+    const cx = 300 + (spot % 4) * 440 + (Math.random() - .5) * 90, cy = 450 + Math.floor(spot / 4) * 350 + (Math.random() - .5) * 60;
+    const card = document.createElement("div"), inner = document.createElement("div");
+    card.className = "shot";
+    card.style.setProperty("--tilt", (Math.random() * 9 - 4.5).toFixed(2) + "deg");
+    const left = Math.min(1892 - w, Math.max(28, cx - w / 2));
+    card.style.left = left + "px";
+    card.style.top = Math.min(972 - h, Math.max(322, cy - h / 2)) + "px";
+    inner.style.width = w + "px"; inner.style.height = h + "px";
+    inner.appendChild(img); card.appendChild(inner); stage.appendChild(card);
+    card.offsetWidth; card.classList.add("in");
+    cards.push(card);
+    // a long day has far more shots than fit: the oldest drifts off as each new one lands
+    if (cards.length > PILE) {
+      const old = cards.shift();
+      old.classList.replace("in", "out");
+      setTimeout(() => old.remove(), 5000);
+    }
+    await wait(SHOW);
+  }
+  // hold the full pile a moment, then clear it away one by one
+  await wait(HOLD);
+  for (const card of cards) {
+    card.classList.replace("in", "out");
+    setTimeout(() => card.remove(), 5000);
+    await wait(600 / speed);
+  }
+  stage.classList.remove("photos");
+  await wait(5000 / speed);
+  begin(nextDay());
+}
+// the clock tells the real time
+// segments a to g in a 40 x 72 box, and which of them each digit lights
+const bar = (x, y, n) => `${x},${y} ${x+4},${y-4} ${x+n-4},${y-4} ${x+n},${y} ${x+n-4},${y+4} ${x+4},${y+4}`;
+const post = (x, y) => `${x},${y} ${x+4},${y+4} ${x+4},${y+28} ${x},${y+32} ${x-4},${y+28} ${x-4},${y+4}`;
+const SEGS = [bar(5,4,30), post(36,3), post(36,37), bar(5,68,30), post(4,37), post(4,3), bar(5,36,30)];
+const LIT = ["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
+const digit = `<svg viewBox="0 0 40 72">${SEGS.map(p => `<polygon points="${p}"/>`).join("")}</svg>`;
+$("clock").innerHTML = digit + digit + '<svg viewBox="0 0 12 72"><polygon class="on" points="2,20 10,20 10,28 2,28"/><polygon class="on" points="2,46 10,46 10,54 2,54"/></svg>' + digit + digit;
+const tick = () => {
+  const now = new Date(), t = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
+  [0, 1, 3, 4].forEach((k, i) => [...$("clock").children[k].children].forEach((seg, j) => seg.classList.toggle("on", LIT[t[i]].includes("abcdefg"[j]))));
+};
+tick(); setInterval(tick, 1000);
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!day) return;
+  if (!t0) { t0 = now; drawn = 0; landed = false; }
+  if (landed || now - drawn < 32) return;
+  drawn = now;
+  const t = now - t0;
+  landed = t >= FLY * day.legs.length;
+  fly.clearRect(0, 0, 1920, 1080);
+  const active = Math.min(day.legs.length - 1, Math.floor(t / FLY));
+  [...$("rows").children].forEach((row, i) => row.classList.toggle("live", i < day.legs.length && i === active));
+  day.legs.forEach((f, i) => {
+    const u = Math.min(1, Math.max(0, t / FLY - i));
+    if (!u) return;
+    const head = Math.round(u * u * (3 - 2 * u) * 80);
+    const pts = f.path.slice(0, head + 1), c = colour(f), moving = i === active && u < 1;
+    fly.lineCap = "round"; fly.lineJoin = "round"; fly.strokeStyle = fly.fillStyle = c;
+    if (moving) {
+      // halo, then a bright core, then a hotter stretch right behind the plane
+      fly.globalAlpha = .18; fly.lineWidth = 18; stroke(fly, pts);
+      fly.globalAlpha = .45; fly.lineWidth = 10; stroke(fly, pts);
+      fly.globalAlpha = 1; fly.lineWidth = 5; stroke(fly, pts);
+      fly.lineWidth = 8; stroke(fly, pts.slice(-8));
+      const [hx, hy] = f.path[head], pulse = 1 + .18 * Math.sin(now / 140);
+      const g = fly.createRadialGradient(hx, hy, 0, hx, hy, 40 * pulse);
+      g.addColorStop(0, "rgba(255,255,255,.95)");
+      g.addColorStop(.25, rgba(c, .85));
+      g.addColorStop(1, rgba(c, 0));
+      fly.fillStyle = g; fly.globalAlpha = 1;
+      fly.beginPath(); fly.arc(hx, hy, 40 * pulse, 0, 7); fly.fill();
+      // plane nose, pointing along the route
+      const p = f.path[Math.max(0, head - 3)];
+      fly.save(); fly.translate(hx, hy); fly.rotate(Math.atan2(hy - p[1], hx - p[0]));
+      fly.fillStyle = "#fff"; fly.beginPath();
+      fly.moveTo(13, 0); fly.lineTo(-8, 7); fly.lineTo(-4, 0); fly.lineTo(-8, -7); fly.closePath(); fly.fill();
+      fly.restore();
+    } else {
+      fly.globalAlpha = .7; fly.lineWidth = 3.5; stroke(fly, pts);
+      fly.globalAlpha = 1; fly.beginPath(); fly.arc(...f.path[head], 5, 0, 7); fly.fill();
+    }
+    dot(fly, f.o, 6);
+    if (u === 1) dot(fly, f.d, 6);
+  });
+}
+
+Promise.all(["/flights.json", "/photos/index.json", "/airlines.json"].map(u => fetch(u).then(r => r.ok ? r.json() : [])))
+.then(async ([d, photos, names]) => {
+  airports = d.airports;
+  if (names && !Array.isArray(names)) Object.assign(AIRLINES, names);
+  // The map keeps every flight: same totals, all routes drawn faint underneath.
+  const all = [];
+  d.flights.forEach((f, i) => {   // i is the flight's place in the file, which is how photos refer to it
+    if (airports[f.o] && airports[f.d]) all.push({ ...f, i, path: path(airports[f.o], airports[f.d]) });
+    else console.warn("Skipped, airport missing from flights.json:", f.fn, f.o, f.d);
+  });
+  const byIndex = new Map(all.map(f => [f.i, f]));
+  flights = all;
+  const byDate = {};
+  for (const f of all) (byDate[f.date] ||= { date: f.date, legs: [], photos: [] }).legs.push(f);
+  for (const p of photos) if (byIndex.has(p.i)) byDate[byIndex.get(p.i).date].photos.push(p);
+  for (const x of Object.values(byDate)) x.best = x.legs.some(f => f.intl && (f.cabin === "First" || f.cabin === "Business"));
+  // same-day legs aren't stored in flying order: start where nothing arrives, then follow the connections
+  for (const x of Object.values(byDate)) {
+    const left = [...x.legs], out = [];
+    while (left.length) {
+      const last = out.length && out[out.length - 1].d;
+      let i = left.findIndex(f => f.o === last);
+      if (i < 0) i = Math.max(0, left.findIndex(f => !left.some(g => g.d === f.o)));
+      out.push(...left.splice(i, 1));
+    }
+    x.legs = out;
+  }
+  days = Object.values(byDate).filter(x => x.photos.length && x.legs.length);
+  // every shot, taking one of each kind in turn: favourite, boarding pass, champagne, lounge, cabin, window, destination
+  for (const x of days) {
+    const kinds = ["favourite", "boarding", "champagne", "lounge", "cabin", "window", "place"].map(c => x.photos.filter(p => p.c === c).sort(() => Math.random() - .5));
+    kinds.splice(1, 0, kinds[0]);   // favourites get two turns each round
+    kinds.push(kinds[kinds.length - 1]);   // and so does the destination
+    const some = [];
+    while (kinds.some(k => k.length)) for (const k of kinds) if (k.length) some.push(k.shift());
+    x.photos = some;
+  }
+  await document.fonts.ready;
+  landDots(); repaint(); totals();
+  if (!days.length) return;   // no photos yet: the map and totals still show
+  begin(nextDay());
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
